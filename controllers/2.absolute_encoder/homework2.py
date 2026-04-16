@@ -90,5 +90,31 @@ import math
 #       for i in range(7):
 #           num = ...
 
+
+
+
+def interrupt():
+
+    cpu.wakeup() 
+
+
 def program():
 
+    position = 0
+    
+    cpu.set_interrupt(6, cpu.INTERRUPT_BOTH, interrupt)
+    
+    while True:
+        
+        cpu.sleep()
+        
+       
+        num = 0
+        for i in range(7):
+            num = 2 * num + cpu.read_gpio(i)
+
+       
+        position = num * (2 * math.pi / 128)
+            
+        
+        cpu.send_uart(position)
