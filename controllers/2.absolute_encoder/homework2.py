@@ -92,7 +92,7 @@ import math
 
 
 
-
+# Wake the CPU up
 def interrupt():
 
     cpu.wakeup() 
@@ -100,21 +100,27 @@ def interrupt():
 
 def program():
 
+    #Starting position
     position = 0
     
+    #Want the interrupt to happen on the last GPIO pin
     cpu.set_interrupt(6, cpu.INTERRUPT_BOTH, interrupt)
+    
     
     while True:
         
+        #Want to sleep the CPU so we only count when an interrupt happens
         cpu.sleep()
         
-       
+        #Starting number
         num = 0
+        
+        #Concerting our binary reading into a number
         for i in range(7):
             num = 2 * num + cpu.read_gpio(i)
 
-       
+        #Calculating position
         position = num * (2 * math.pi / 128)
             
-        
+        #Sends the data
         cpu.send_uart(position)
